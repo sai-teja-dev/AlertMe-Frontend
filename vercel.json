@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://BACKEND-ADDRESS-NOT-SET.invalid/:path*" },
+    { "source": "/api/:path*", "destination": "https://task-reminder-backend-yiqo.onrender.com/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
