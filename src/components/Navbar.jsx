@@ -1,7 +1,20 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext";
 import { BellIcon, PlusIcon } from "./Icons";
 
 export default function Navbar() {
+  const { status, email, logout } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    try {
+      await logout();
+      navigate("/");
+    } catch {
+      alert("Could not log out. Please try again.");
+    }
+  }
+
   const linkClass = ({ isActive }) =>
     "nav-link" + (isActive ? " active" : "");
 
@@ -26,6 +39,16 @@ export default function Navbar() {
           <NavLink to="/overview" className={linkClass}>
             Overview
           </NavLink>
+          {status === "signedIn" && (
+            <button type="button" className="nav-link nav-button" title={email} onClick={handleLogout}>
+              Log out
+            </button>
+          )}
+          {status === "signedOut" && (
+            <NavLink to="/login" className={linkClass}>
+              Log in
+            </NavLink>
+          )}
         </nav>
       </div>
     </header>

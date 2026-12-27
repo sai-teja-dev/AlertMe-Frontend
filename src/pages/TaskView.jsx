@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import API, { reminderStatus } from "../api/api";
+import TaskLoadError from "../components/TaskLoadError";
 
 export default function TaskView() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [task, setTask] = useState(null);
+  const [loadError, setLoadError] = useState(null);
   const [status, setStatus] = useState("");
   const [checkingStatus, setCheckingStatus] = useState(false);
 
   useEffect(() => {
-    API.get(`/tasks/${id}`).then((res) => setTask(res.data));
+    API.get(`/tasks/${id}`).then((res) => setTask(res.data)).catch(setLoadError);
   }, [id]);
 
   async function checkStatus() {
@@ -22,6 +24,8 @@ export default function TaskView() {
       setCheckingStatus(false);
     }
   }
+
+  if (loadError) return <TaskLoadError error={loadError} />;
 
   if (!task) {
     return (

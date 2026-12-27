@@ -1,17 +1,21 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import API from "../api/api";
+import API, { errorMessage } from "../api/api";
+import TaskLoadError from "../components/TaskLoadError";
 
 export default function EditTask() {
   const { id } = useParams();
   const navigate = useNavigate();
 
   const [task, setTask] = useState(null);
+  const [loadError, setLoadError] = useState(null);
 
   useEffect(() => {
-    API.get(`/tasks/${id}`).then((res) => setTask(res.data));
+    API.get(`/tasks/${id}`).then((res) => setTask(res.data)).catch(setLoadError);
   }, [id]);
+
+  if (loadError) return <TaskLoadError error={loadError} />;
 
   if (!task) {
     return (
@@ -33,7 +37,7 @@ export default function EditTask() {
       // API.put(`/tasks/update/${id}`, task).then(() => {
       alert("Task updated!");
       navigate("/");
-    });
+    }).catch((err) => alert(errorMessage(err)));
   }
 
   return (
