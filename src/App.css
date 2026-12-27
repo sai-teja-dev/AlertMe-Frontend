@@ -762,3 +762,12 @@ input, textarea { background: #fcfcff; transition: border-color .18s ease, box-s
 .task-form-page { min-height: calc(100vh - 58px); padding: 54px 24px 70px; display: flex; flex-direction: column; align-items: center; }
 .form-intro { max-width: 520px; text-align: center; margin-bottom: 26px; }.form-intro__icon { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 14px; border-radius: 16px; color: #fff; background: linear-gradient(135deg,var(--color-primary),#a65fe6); box-shadow: 0 12px 24px rgba(99,91,255,.24); }.form-kicker { color: #8364d5 !important; font-size: 12px !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px !important; }.form-intro h1 { font-size: 32px; letter-spacing: -.8px; margin-bottom: 8px; }.form-intro > p:last-child { margin: 0; }.task-form-page .form-card { width: min(560px,100%); }.reminder-input { position: relative; }.reminder-input input { padding-right: 82px; }.reminder-input span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--color-text-faint); font-size: 13px; pointer-events: none; }
 @media (max-width: 720px) { .hero { min-height: 0; grid-template-columns: 1fr; gap: 12px; padding-top: 42px; }.hero-visual { min-height: 300px; }.nav-add-task { font-size: 0; padding: 9px; }.nav-add-task svg { width: 17px; height: 17px; } }
+
+/* ===============================
+   ACCOUNTS
+================================ */
+.nav-button { border: 0; background: none; cursor: pointer; }
+.account-links { margin-top: 20px; text-align: center; font-size: 14px; }
+.account-links p { margin: 0 0 8px; }
+.link-button { padding: 0; border: 0; background: none; color: var(--color-primary); font: inherit; text-decoration: underline; cursor: pointer; }
+.form-card .notification-bar { margin-bottom: 18px; }

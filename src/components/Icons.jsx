@@ -34,6 +34,10 @@ export function MailIcon(props) {
   return <svg {...baseProps} {...props}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>;
 }
 
+export function LockIcon(props) {
+  return <svg {...baseProps} {...props}><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>;
+}
+
 export function ChartIcon(props) {
   return <svg {...baseProps} {...props}><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>;
 }

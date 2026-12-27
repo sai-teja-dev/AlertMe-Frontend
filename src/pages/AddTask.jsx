@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import API from "../api/api";
+import API, { errorMessage } from "../api/api";
+import { useAuth } from "../auth/AuthContext";
 import { BellIcon, CalendarIcon, CheckIcon, MailIcon, PlusIcon } from "../components/Icons";
 
 export default function AddTask() {
   const navigate = useNavigate();
+  const { email } = useAuth();
+  const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [task, setTask] = useState({
-    title: "", description: "", dueDate: "", reminderEmail: "", reminderMinutesBefore: 30,
+    title: "", description: "", dueDate: "", reminderEmail: email || "", reminderMinutesBefore: 30,
   });
 
   function handleChange(e) {
@@ -18,11 +21,13 @@ export default function AddTask() {
   function handleSubmit(e) {
     e.preventDefault();
     setSubmitting(true);
+    setError("");
     API.post("/tasks/add", task)
       .then(() => {
         setShowSuccess(true);
         setTimeout(() => navigate("/"), 2600);
       })
+      .catch((err) => setError(errorMessage(err)))
       .finally(() => setSubmitting(false));
   }
 
@@ -43,6 +48,7 @@ export default function AddTask() {
       </section>
 
       <form className="form-card" onSubmit={handleSubmit}>
+        {error && <div className="notification-bar error" role="alert">{error}</div>}
         <div className="field">
           <label htmlFor="title">Task title</label>
           <input id="title" name="title" placeholder="e.g. Submit assignment" onChange={handleChange} required />
@@ -57,7 +63,7 @@ export default function AddTask() {
         </div>
         <div className="field">
           <label htmlFor="reminderEmail"><MailIcon width={15} height={15} /> Reminder email</label>
-          <input id="reminderEmail" name="reminderEmail" type="email" placeholder="you@example.com" onChange={handleChange} />
+          <input id="reminderEmail" name="reminderEmail" type="email" placeholder="you@example.com" value={task.reminderEmail} onChange={handleChange} />
         </div>
         <div className="field">
           <label htmlFor="reminderMinutesBefore"><BellIcon width={15} height={15} /> Remind me before</label>
